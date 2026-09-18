@@ -94,6 +94,17 @@ wss.on('connection', (ws: WebSocket) => {
       case 'response.output_audio.delta':
         if (event.delta) sendAudioToClient(ws, event.delta);
         break;
+      // Turn-taking and live captions for the voice session UI.
+      case 'input_audio_buffer.speech_started':
+        ws.send(JSON.stringify({ type: 'speech_started' }));
+        break;
+      case 'input_audio_buffer.speech_stopped':
+        ws.send(JSON.stringify({ type: 'speech_stopped' }));
+        break;
+      case 'response.output_audio_transcript.delta':
+        if (event.delta)
+          ws.send(JSON.stringify({ type: 'assistant_delta', text: event.delta }));
+        break;
       case 'response.output_audio_transcript.done':
         if (event.transcript)
           ws.send(JSON.stringify({ type: 'assistant_response', text: event.transcript }));
