@@ -23,7 +23,7 @@ const server = createServer(app);
 const wss = new WebSocketServer({ server, path: '/audio-stream' });
 
 const OPENAI_REALTIME_URL =
-  'wss://api.openai.com/v1/realtime?model=gpt-realtime-2';
+  'wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1';
 
 const OPENAI_SESSION_CONFIG = {
   type: 'session.update',
